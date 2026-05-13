@@ -1,7 +1,7 @@
 SHELL := /bin/bash
 PROJECT_ROOT := $(dir $(abspath $(lastword $(MAKEFILE_LIST))))
 
-.PHONY: help install test lint
+.PHONY: help install test lint run
 
 help:
 	@echo "Available targets:"
@@ -11,7 +11,7 @@ help:
 
 install:
 	@chmod +x $(PROJECT_ROOT)/bin/{{ project_name }}.sh
-	@echo "Installed: made bin/template.sh executable"
+	@echo "Installed: made bin/{{ project_name }}.sh executable"
 
 test:
 	@bash $(PROJECT_ROOT)/tests/run_tests.sh
@@ -19,3 +19,6 @@ test:
 lint:
 	@command -v shellcheck >/dev/null 2>&1 || { echo "shellcheck not found, skipping lint"; exit 0; }
 	@shellcheck $(PROJECT_ROOT)/bin/*.sh $(PROJECT_ROOT)/lib/*.sh
+
+run:
+	@bash $(PROJECT_ROOT)/bin/{{ project_name }}.sh
